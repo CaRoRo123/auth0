@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth0 + Django</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+      color: #1a1a2e;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      text-align: center;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      background: #635dff;
+      border-radius: 14px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    p.subtitle { color: #666; margin-bottom: 32px; font-size: .95rem; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .btn:hover { opacity: .85; }
+    .btn-primary { background: #635dff; color: #fff; }
+    .btn-outline { background: transparent; color: #635dff; border: 2px solid #635dff; }
+
+    .user-info {
+      background: #f8f8ff;
+      border: 1px solid #e0deff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      object-fit: cover;
+    }
+
+    .user-info strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+    .user-info span { color: #555; font-size: .9rem; }
+
+    details {
+      margin-top: 16px;
+      text-align: left;
+    }
+    summary {
+      cursor: pointer;
+      font-size: .85rem;
+      color: #635dff;
+      font-weight: 600;
+    }
+    pre {
+      margin-top: 10px;
+      background: #1a1a2e;
+      color: #a6e3a1;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: .75rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🔐</div>
+
+    {% if user %}
+      <h1>¡Bienvenido!</h1>
+      <p class="subtitle">Has iniciado sesión correctamente.</p>
+
+      <div class="user-info">
+        {% if user.picture %}
+          <img class="avatar" src="{{ user.picture }}" alt="Avatar" />
+        {% endif %}
+        <strong>{{ user.name }}</strong>
+        <span>{{ user.email }}</span>
+      </div>
+
+      <details>
+        <summary>Ver token completo (userinfo)</summary>
+        <pre>{{ user|pprint }}</pre>
+      </details>
+
+      <br/>
+      <a href="{% url 'logout' %}" class="btn btn-outline">Cerrar sesión</a>
+
+    {% else %}
+      <h1>Auth0 + Django</h1>
+      <p class="subtitle">Ejemplo básico de autenticación con Auth0.<br/>Inicia sesión para continuar.</p>
+      <a href="{% url 'login' %}" class="btn btn-primary">Iniciar sesión</a>
+    {% endif %}
+  </div>
+</body>
+</html>
